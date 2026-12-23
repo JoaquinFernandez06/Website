@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Soccer Simulator</title>
+        <link rel="stylesheet" href="styles.css">
+        <link href="https://fonts.googleapis.com/css?family=Pirata+One" rel="stylesheet" type="text/css">
+        <link href="https://fonts.googleapis.com/css?family=Lato" rel="stylesheet" type="text/css">
+    </head>
+    <body>
+        <h1>Soccer Simulator</h1>
+        <p>The Java Soccer Simulator is my most in depth and complex programming project. It simulates a soccer game between two teams, providing play-by-play commentary, multiple events, and stat tracking.</p>
+
+        <h2>Gameplay (Frontend)</h2>
+        <p>After the two teams are selected, play proceeds one minute at a time. Every minute, the player with the ball can pass, dribble, or shoot. Based on their decisions a number of events can happen from there. With every action, a small graphic of the field is printed along with an arrow indicating ball direction for user aid. The code contains the following elements of soccer:</p>
+        <ul>
+            <li>Kickoffs</li>
+            <li>Throw ins</li>
+            <li>Intercepted passes</li>
+            <li>Deflected passes</li>
+            <li>Corner kicks</li>
+            <li>Fouls</li>
+            <li>Red and yellow cards</li>
+            <li>Uncalled fouls</li>
+            <li>Clean tackles</li>
+            <li>Goal kicks</li>
+            <li>Substitutions</li>
+            <li>Free kicks and penalties</li>
+            <li>Overtime and penalty shootouts</li>
+            <li>Player stamina tracking</li>
+            <li>Injuries</li>
+        </ul>
+
+        <h2>Gameplay (Backend)</h2>
+        <p>The game is primarily run by class Game, which functions as a logic control engine for gameplay. Class Game determines which team has the ball. That team then finds which player has the ball. The player then randomly chooses an action (pass, dribble, shoot) to execute. The executed action has multiple outcomes that determine where the ball moves and which player has it for the next minute, as well as unintentional outcomes such as fouls. Other actions (such as player energy loss) run in parallel with gameplay.</p>
+
+        <h2>Stat Tracking</h2>
+        <p>The following stats are tracked for players:</p>
+        <ul>
+            <li>Shots</li>
+            <li>Shots on target</li>
+            <li>Goals</li>
+            <li>Assists</li>
+            <li>Pass attempts</li>
+            <li>Successful passes</li>
+            <li>Dribble attempts</li>
+            <li>Successful dribbles</li>
+            <li>Blocks/Interceptions</li>
+            <li>Tackles</li>
+            <li>Fouls (Unclean tackles)</li>
+        </ul>
+        <p>Additionally, all the above stats are tracked for the two teams as well as team possession.</p>
+
+        <h2>Future Updates</h2>
+        <p>Eventually, I hope to implement this code into a web app that provides simulation for a soccer league, not just a single game. When that happens all team data will be transferred to a database, rather than being hardcoded as it currently is. Beyond that, the code is pretty sound and already contains a great deal of functionality and therefore doesn't require many more updates.</p>
+
+        <h2>A video demonstrating gameplay</h2>
+        <iframe
+            src="https://youtu.be/vSMAkaZcv44"
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+    </iframe>
+    </body>
+</html>
