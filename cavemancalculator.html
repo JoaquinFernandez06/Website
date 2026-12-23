@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>CavemanCalculator</title>
+        <link rel="stylesheet" href="styles.css">
+        <link href="https://fonts.googleapis.com/css?family=Pirata+One" rel="stylesheet" type="text/css">
+        <link href="https://fonts.googleapis.com/css?family=Lato" rel="stylesheet" type="text/css">
+    </head>
+    <body>
+        <h1>CavemanCalculator</h1>
+        <p>The Caveman Calculator was a personal coding challenge I came up for myself: create a functional calculator using no math except += 1 and -= 1. Using these constraints I was able to create the following methods (all bigger math is done using these smaller methods):</p>
+
+        <h3>Positive Integer Addition (x + y)</h3>
+        <p>A straightforward for loop that adds 1 to x y times.</p>
+        <h3>Positive Integer Subtraction (x - y)</h3>
+        <p>Same as addition but subtracting 1</p>
+        <h3>Positive Integer Multiplication (x * y)</h3>
+        <p>Uses a loop to add x to itself y times</p>
+        <h3>Positive Integer Division (x / y)</h3>
+        <p>Uses a loop to subtract y from x until x &lt; y. This produces a rounded down result as is standard for most languages.</p>
+        <h3>Positive Integer Modulus (x % y)</h3>
+        <p>Subtracts the result of the previous method from the original x to return the remainder of x / y.</p>
+        <h3>Positive Integer Exponentiation (x ^ y)</h3>
+        <p>Uses a loop to multiply x by itself y times.</p>
+
+        <h4>The above methods all work if x is negative but break if y is negative.</h4>
+
+        <h2>String Manipulation Methods</h2>
+        <p>The following methods still rely on the basic +=1 and -=1. However they also use string methods on the operands to increase the calculator's mathematical capabilities.</p>
+
+        <h3>Absolute Value |x|</h3>
+        <p>Absolute value can be calculated using an earlier method (e.g. subtract(0, x)), but then that method couldn't use the absolute value method, so instead I just removed the "-" from negative numbers.</p>
+        <h3>Negative Addition and Subtraction (x + -y and x - -y)</h3>
+        <p>Using the absolute value method, negative math can be performed by calling the opposite operation on the absolute value of y.</p>
+        <h3>Negative Multiplication (x * -y)</h3>
+        <p>Same as positive multiplication but now repeated subtraction is used instead of addition.</p>
+        <h3>Negative Division</h3>
+        <p>Reversing the operation doesn't work for division, so sign data is saved at the beginning, operations are done with absolute values, and then the sign data is restored at the end.</p>
+        <h3>Decimal Multiplication</h3>
+        <p>Saves the combined number of decimal places using a helper method, then removes the decimal points, performs integer multiplication, and then restores the decimal point to its proper location. Can be really slow, for example 4.235 * 5.678 would involve performing +=1 4235 * 5678 times. Because this method relies on the earlier multiplication method, negative functionality is already built in.</p>
+        <h3>Decimal Division (Long Division)</h3>
+        <p>Performs long division the same way as a human, parsing the dividend and adding the next digit to the modulus of the last digit. Currently the method goes to 5 decimal places beyond the number of places in the dividend, but the number is easily adjustable. Like integer division, sign data is ignored and resolved at the end.</p>
+        <h3>Decimal Addition and Subtraction</h3>
+        <p>Decimal addition and subtraction are similar to decimal multiplication in that they eliminate the decimal point, perform integer math, and then restore the decimal point. The difference is that x and y must have the same number of decimal places, so these methods add 0's to the end to make the numbers match before addition. Negative functionality is built in.</p>
+        <h3>Negative Exponentiation</h3>
+        <p>Same as normal exponentiation except 1 is long divided by the result.</p>
+    </body>
+</html>
